@@ -9,17 +9,17 @@ Owners: **D** = Deniz · **N** = Nihat · **S** = Sezai · **AGENT** = Claude Co
 3. **Could:** error trials (RQ3), TIAGo URDF model, ROS 2 bridge, perception-driven demo mode.
 
 ## Wed 2 Dec — kickoff
-- [ ] **S** Create a GitHub repo (private for now) from this folder, add D and N.
-- [ ] **AGENT** git init, .gitignore, scaffold `app/` (Vite + TS + three.js) and `analysis/`, README skeleton.
+- [x] **S** Create a GitHub repo (private for now) from this folder, add D and N.
+- [x] **AGENT** git init, .gitignore, scaffold `app/` (Vite + TS + three.js) and `analysis/`, README skeleton.
 
 ## Thu 3 Dec — build day 1
-- [ ] **N + AGENT** Scene: room, table, object sets S1/S2/practice at fixed positions; humanoid robot with head (eyes), arm; `gazeAt`, `pointAt`, `think`, `resetPose` with fixed durations.
+- [x] **N + AGENT** Scene: room, table, object sets S1/S2/practice at fixed positions; humanoid robot with head (eyes), arm; `gazeAt`, `pointAt`, `think`, `resetPose` with fixed durations.
 - [ ] **S + AGENT** Dialogue state machine (both conditions + repair), wizard panel, BroadcastChannel, event logger (schema in 03), session config (PID → sequence + trial order).
-- [ ] **D + AGENT** MediaPipe HandLandmarker prototype: fingertip → calibrated screen point → object hit; calibration screen.
+- [x] **D + AGENT** MediaPipe HandLandmarker prototype: fingertip → calibrated screen point → object hit; calibration screen.
 - [ ] **ALL** Decide: error trials ON/OFF; final object names + explanations (equal length); study language (default English).
 
 ## Fri 4 Dec — build day 2 + materials
-- [ ] **AGENT** In-app questionnaires (Godspeed 24, RTLX 6, manipulation check, final preference, demographics), consent/debrief screens.
+- [x] **AGENT** In-app questionnaires (Godspeed 24, RTLX 6, manipulation check, final preference, demographics), consent/debrief screens.
 - [ ] **AGENT** TTS with a fixed voice and rate; `onstart`/`onend` events logged.
 - [ ] **AGENT** `materials/`: consent form, debrief text, experimenter script, wizard script, recruitment message.
 - [ ] **AGENT** `analysis/` pipeline tested on `data/fake/` (clearly marked): load → metrics → stats → figures → `results.md`.

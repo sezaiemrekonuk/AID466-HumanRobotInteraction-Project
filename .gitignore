@@ -5,3 +5,4 @@ __pycache__/
 data/raw/
 *.mov
 .DS_Store
+.agents/
