@@ -20,10 +20,16 @@ const bus = new BroadcastChannel('aid466')
 // ---- log -------------------------------------------------------------------
 const ctx = { pid: '', seq: '', block: 0, condition: '', objectSet: '', trial: 0 }
 const events: Record<string, unknown>[] = []
+const RUN = new Date().toISOString().slice(0, 19).replace(/\D/g, '') // one per page load: a restarted PID never overwrites the earlier backup
+let backupOk = true
 function log(event: string, data: Record<string, unknown> = {}) {
   const e = { ...ctx, event, t: +performance.now().toFixed(2), wall: new Date().toISOString(), data }
   events.push(e)
-  localStorage.setItem(`aid466-${ctx.pid}`, JSON.stringify(events)) // backup if the tab crashes
+  try {
+    localStorage.setItem(`aid466-${ctx.pid}-${RUN}`, JSON.stringify(events)) // backup if the tab crashes
+  } catch {
+    backupOk = false // storage full: the downloads still work; the wizard panel shows a warning
+  }
   bus.postMessage({ type: 'log', e })
 }
 function download(tag: string) {
@@ -121,6 +127,7 @@ setInterval(() => {
     target: current ? names[current.target] : null,
     wizardPressed: current?.wizardPressed ?? false,
     ...perceptionData(),
+    backupOk,
   })
 }, 200)
 
@@ -156,6 +163,11 @@ async function run() {
   Object.assign(ctx, { pid, seq: cfg.seq })
   log('SESSION_START', { blocks: cfg.blocks, voice: voice?.name ?? null, mode: BENCH ? 'bench' : DEMO ? 'demo' : 'study', simcam: q.has('simcam'), ua: navigator.userAgent })
 
+  const overlay = DEMO || BENCH || q.has('cursor')
+  hud.hidden = !overlay
+  // Camera permission prompt + model download now, while the experimenter is still here and the consent screens show.
+  const camReady = perception.start(overlay ? cursor : undefined, world.screenOf)
+
   if (!BENCH) {
     screen = 'consent'
     await consent(ui)
@@ -165,9 +177,7 @@ async function run() {
   }
 
   screen = 'calibration'
-  const overlay = DEMO || BENCH || q.has('cursor')
-  hud.hidden = !overlay
-  const cam = await perception.start(overlay ? cursor : undefined, world.screenOf)
+  const cam = await camReady
   let calibAcc: number | null = null
   if (cam) {
     world.setObjects('C')
