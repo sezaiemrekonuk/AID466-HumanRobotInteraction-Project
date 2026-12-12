@@ -1,5 +1,12 @@
 # AID466 plan — 11 days to submission
 
+## Sat 12 Dec — readiness pass (AGENT)
+- [x] **AGENT** Merged PR #1 (calibration/perception hardening); TTS watchdog; camera loads during consent; per-run backups.
+- [x] **AGENT** Wizard on a second device (phone/laptop, same Wi-Fi, via `npm run dev`); panel buttons, next-step hints, error-trial notice.
+- [x] **AGENT** End-to-end check with simulated camera (`?simcam=1`) in both browsers + real MediaPipe load with Chrome's fake camera; analysis run on app-made logs.
+- [ ] **ALL** Tonight: pilot with friends (test PIDs P93–P96, roles rotated) → `git tag prereg-v1 && git push --tags`
+- [ ] **ALL** Sun 13: benchmark P81–P83 → P01–P05 → `prep.py` → `run_all.py` → report/slides → HADİ before 23:59
+
 ## Revised schedule (7 Dec) — N = 5, deadline unchanged
 Code is done (app + wizard + perception + questionnaires + analysis). Remaining work is human: see the checklist below.
 - [ ] **S** Mon 7 / Tue 8: 1 pilot (non-team, not analysed) → fix blockers → `git tag prereg-v1 && git push --tags`
