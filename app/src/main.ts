@@ -4,6 +4,7 @@ import { Trial, type Fx } from './dialogue/trial.ts'
 import { ERROR_TRIAL, ERROR_TRIALS, T, session, type Block, type SetName } from './study/config.ts'
 import { blockQuestionnaire, consent, debrief, demographics, final, info, page } from './study/forms.ts'
 import { CONF_MIN, perception } from './perception/perception.ts'
+import { listen, send } from './bus.ts'
 
 const q = new URLSearchParams(location.search)
 const DEMO = q.has('demo') // perception drives the robot; keys work in this window (for the video)
@@ -15,7 +16,6 @@ const banner = Object.assign(document.createElement('div'), { id: 'calib-banner'
 const hud = Object.assign(document.createElement('div'), { id: 'hud' }) // pointing overlay for the video (?cursor=1)
 document.body.append(cursor, banner, hud)
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms))
-const bus = new BroadcastChannel('aid466')
 
 // ---- log -------------------------------------------------------------------
 const ctx = { pid: '', seq: '', block: 0, condition: '', objectSet: '', trial: 0 }
@@ -30,7 +30,7 @@ function log(event: string, data: Record<string, unknown> = {}) {
   } catch {
     backupOk = false // storage full: the downloads still work; the wizard panel shows a warning
   }
-  bus.postMessage({ type: 'log', e })
+  send({ type: 'log', e })
 }
 function download(tag: string) {
   const a = document.createElement('a')
@@ -111,7 +111,7 @@ function key(k: string) {
   }
   current?.key(k)
 }
-bus.onmessage = ({ data }) => data.type === 'key' && key(data.k)
+listen(m => m.type === 'key' && key(m.k))
 if (DEMO)
   addEventListener('keydown', e => {
     if (e.repeat) return
@@ -121,7 +121,7 @@ if (DEMO)
   })
 setInterval(() => {
   const names = world.names()
-  bus.postMessage({
+  send({
     type: 'status', ...ctx, screen, names,
     state: current?.state ?? '-',
     target: current ? names[current.target] : null,

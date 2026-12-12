@@ -1,5 +1,5 @@
 // Wizard panel: sends keys to the participant view and shows its state (docs/03 §Trial state machine).
-const bus = new BroadcastChannel('aid466')
+import { listen, send } from './bus.ts'
 const KEYS = new Set([' ', '1', '2', '3', '4', '5', 'y', 'n', 'r', 'e'])
 const w = document.querySelector<HTMLElement>('#w')!
 const logEl = document.querySelector<HTMLElement>('#log')!
@@ -10,10 +10,10 @@ addEventListener('keydown', e => {
   const k = e.key.toLowerCase()
   if (!KEYS.has(k) || e.repeat) return
   e.preventDefault()
-  bus.postMessage({ type: 'key', k })
+  send({ type: 'key', k })
 })
 
-bus.onmessage = ({ data: d }) => {
+listen(d => {
   if (d.type === 'log') {
     const e = d.e
     lines.unshift(`${(e.t / 1000).toFixed(2).padStart(9)}  b${e.block} t${e.trial}  ${e.event.padEnd(20)} ${JSON.stringify(e.data).slice(0, 90)}`)
@@ -31,10 +31,10 @@ bus.onmessage = ({ data: d }) => {
     <div>${names.map((n, i) => `<span class="obj ${i === cued ? 't' : ''}">${i + 1} ${n}</span>`).join('')}</div>
     <p>Perception guess: <b>${d.perceptionGuess ?? '—'}</b> (${d.perceptionConf}) ·
       ${d.perceptionGuess === d.target && d.perceptionConf >= 0.6 ? '<b style="color:#2a7d3a">perception OK</b>' : '<b style="color:#b5651d">WoZ fallback: check target</b>'}</p>`
-}
+})
 
 setInterval(() => {
-  if (performance.now() - lastStatus > 1500) w.innerHTML = '<div class="off">Participant window not connected (open index.html in this same browser)</div>'
+  if (performance.now() - lastStatus > 1500) w.innerHTML = '<div class="off">Participant window not connected. Same laptop: open it in this same Chrome profile. Other device: same Wi-Fi, via <code>npm run dev</code>.</div>'
 }, 500)
 
 document.querySelector('#backup')!.addEventListener('click', () => {
