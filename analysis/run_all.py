@@ -48,6 +48,9 @@ def tables(sessions):
         study = df[df.block > 0]
         for (b, t), g in study[study.trial > 0].groupby(['block', 'trial']):
             ev_t = list(g.event)
+            if 'QUERY_END' not in ev_t:  # wizard pressed E before the question ended
+                trials.append({'pid': pid, 'block': b, 'trial': t, 'condition': g.condition.iloc[0], 'target': None, 'error': False, 'aborted': True})
+                continue
             q = g[g.event == 'QUERY_END'].iloc[0]
             end = g[g.event == 'TRIAL_END'].data.iloc[0] if 'TRIAL_END' in ev_t else {'aborted': True}
             ex = g[g.event == 'EXPLAIN_START'].t
