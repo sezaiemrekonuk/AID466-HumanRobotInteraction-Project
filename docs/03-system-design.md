@@ -29,7 +29,7 @@ app/  (Vite + TS, served on localhost)
     ├── dialogue/     state machine per trial; condition logic; fixed 2.0 s processing delay; TTS (fixed voice, rate)
     ├── study/        session config (participant ID → sequence), trial lists, questionnaire pages, consent/debrief screens
     ├── main.ts       session flow + event logger → JSON download (per block + end of session) + localStorage backup
-    └── bus.ts        BroadcastChannel between participant view and wizard panel
+    └── bus.ts        participant ↔ wizard messages: BroadcastChannel (same browser) + Vite dev-server relay (wizard on another device, same Wi-Fi)
 analysis/  (Python 3.11+: pandas, scipy, matplotlib)
 ├── run_all.py (load → metrics → tests → figures → results.md, incl. benchmark)  prep.py (check + anonymize)  power.py  fake.py
 data/      raw/ (gitignored until anonymized) · anonymized/ · fake/ (synthetic, ONLY for testing scripts)
@@ -60,7 +60,7 @@ EXPLAIN: TTS explanation (t_explain_start = TTS onstart) ──(onend)──▶ 
 - **Deictic timing:** gaze (600 ms) and point (800 ms) start together, then hold 1000 ms → EXPLAIN_START − QUERY_END = 3.8 s + TTS start latency. The robot points with the arm on the object's side. `resetPose()` runs after every explanation in every condition (no-op motion when already neutral), so trial length matches.
 - **Target used by the robot** = the wizard's selection (keys 1–5), which is the ground truth. The robot always confirms the correct object, except on scripted **error trials** (if enabled), where it uses an adjacent object.
 - **Perception prediction** is logged at QUERY_END (majority vote over the last 1 s of frames). It is **used** when confident (vote share ≥ `CONF_MIN` = 0.6) and it matches the wizard's check; otherwise the wizard's target is used (**WoZ fallback**). QUERY_END logs `source: perception|woz`, so the fallback rate comes straight from the logs. Either way the robot acts on a wizard-verified target, so participants never see an unscripted perception error. `?cursor=1` shows the estimate and the source on screen (video); `?demo=1` lets perception drive without a wizard.
-- Wizard keys: `SPACE` query end · `1–5` ground-truth target · `Y`/`N` reply · `R` repeat the last utterance · `P` pause · `E` end block. The panel shows the state, the condition, the trial number, the perception guess, and a big warning if the wizard hasn't selected a target.
+- Wizard keys (or the same on-screen buttons): `SPACE` query end · `1–5` ground-truth target · `Y`/`N` reply · `R` repeat the last utterance · `E` end block. The panel shows the state, a one-line hint for the next wizard action, the condition, the trial number, the perception guess, the camera status, an error-trial notice, and a big warning if the wizard hasn't selected a target.
 
 ## Perception (answers "did you check the success rate?")
 1. MediaPipe **HandLandmarker** (`@mediapipe/tasks-vision`, runs in the browser, GPU delegate), 30 fps, frames never stored.

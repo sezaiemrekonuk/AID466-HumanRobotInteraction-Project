@@ -2,8 +2,10 @@
 
 ## Setup (before each participant, 5 min)
 - Same laptop, same webcam position, same room lighting, sound on at a fixed volume.
-- `cd app && npm run dev`. In **Chrome**: window 1 = `http://localhost:5173/` (participant, fullscreen with F11, on the participant screen); window 2 = `http://localhost:5173/wizard.html` (wizard, out of the participant's view). Both windows in the same Chrome profile.
+- `cd app && npm run dev`. In **Chrome**: window 1 = `http://localhost:5173/` (participant, full screen with Ctrl+Cmd+F, on the participant screen); window 2 = `http://localhost:5173/wizard.html` (wizard, out of the participant's view). Both windows in the same Chrome profile, both visible (a fully covered window is throttled by Chrome).
+- Wizard on another laptop or a phone instead: same Wi-Fi (a phone hotspot if the university Wi-Fi blocks device-to-device traffic), open the `Network:` address that `npm run dev` prints + `/wizard.html`. The participant window stays on `localhost` (camera).
 - Wizard panel must say a PID / "start" screen (not "not connected").
+- Never edit code files while a session runs: the dev server reloads the page and the session is lost.
 - Chrome must allow the camera for localhost and automatic downloads (first download asks once: allow).
 - Next free PID from the session sheet (P01, P02, …, never reuse).
 
@@ -26,7 +28,7 @@
 | `N` | They say no / object ("no, the other one") — in verbal while it waits, in deictic while it points or explains. Then, when they point again, press `1`–`5` (or Space if the target is already right). |
 | `R` | They didn't hear the robot's question → repeat it. |
 | `E` | Emergency: end the block (technical failure). |
-Never press keys while the robot is speaking unless the participant objects. Stay silent and out of sight.
+Never press keys while the robot is speaking unless the participant objects. Stay silent and out of sight. The panel's yellow hint line always says the next action; on trial 4 of each block a purple notice says which wrong object the robot will confirm on purpose.
 
 ## Roles (3 people)
 Experimenter (talks to participant) · Wizard (keys) · Tech monitor (watches the wizard panel, notes problems with time + PID in the session sheet).

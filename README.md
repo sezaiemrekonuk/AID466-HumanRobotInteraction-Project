@@ -10,10 +10,10 @@ Needs Node ≥ 22.18.
 ```bash
 cd app && npm install && npm run dev
 ```
-- Participant view: http://localhost:5173/ (fullscreen on the participant's screen)
-- Wizard panel: http://localhost:5173/wizard.html (separate **window** on a second monitor; same Chrome profile)
+- Participant view: http://localhost:5173/ (fullscreen on the participant's screen; needs `localhost` or https for the camera)
+- Wizard panel: http://localhost:5173/wizard.html (separate **window** on a second monitor; same Chrome profile), **or** on another laptop/phone on the same Wi-Fi: the `Network:` address `npm run dev` prints + `/wizard.html` (messages go through the dev server; the static build supports the same-browser setup only)
 - Tests: `npm test`
-- URL flags: `?demo=1` perception drives the robot and keys work in the participant window (video) · `?bench=1` pointing benchmark · `?cursor=1` show the pointing cursor · `?debug=1` robot animation keys · `?k=1.5` pointing extrapolation
+- URL flags: `?demo=1` perception drives the robot and keys work in the participant window (video) · `?bench=1` pointing benchmark · `?cursor=1` show the pointing cursor · `?debug=1` robot animation keys · `?k=0.5` pointing extrapolation · `?simcam=1` no webcam: the mouse plays the fingertip (rehearsal/testing only; such logs are flagged and `prep.py` skips them)
 - Session scripts and wizard keys: `materials/scripts.md`
 
 ## Run the analysis (Python 3.11+)
