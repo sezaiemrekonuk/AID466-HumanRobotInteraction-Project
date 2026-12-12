@@ -146,7 +146,7 @@ async function run() {
     <input type="text" name="pid" pattern="P\\d{2}" required placeholder="P01">`, 'Begin')
   const cfg = session(pid)
   Object.assign(ctx, { pid, seq: cfg.seq })
-  log('SESSION_START', { blocks: cfg.blocks, voice: voice?.name ?? null, mode: BENCH ? 'bench' : DEMO ? 'demo' : 'study', ua: navigator.userAgent })
+  log('SESSION_START', { blocks: cfg.blocks, voice: voice?.name ?? null, mode: BENCH ? 'bench' : DEMO ? 'demo' : 'study', simcam: q.has('simcam'), ua: navigator.userAgent })
 
   if (!BENCH) {
     screen = 'consent'

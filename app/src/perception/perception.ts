@@ -8,6 +8,8 @@ const WASM = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/wasm'
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'
 /** MCP→TIP extrapolation factor; tune in the pilot with ?k=. */
 const K = +(new URLSearchParams(location.search).get('k') ?? 0.25)
+/** ?simcam=1: no webcam, the mouse position stands in for the fingertip. For testing the flow only; logged as delegate 'SIM'. */
+const SIM = new URLSearchParams(location.search).has('simcam')
 /** Vote share needed to accept the estimate; below it (or no hand) the wizard's target is used: WoZ fallback. */
 export const CONF_MIN = 0.6
 
@@ -38,7 +40,7 @@ async function createLandmarker() {
 
 export const perception = {
   ok: false,
-  delegate: null as 'GPU' | 'CPU' | null,
+  delegate: null as 'GPU' | 'CPU' | 'SIM' | null,
 
   setPreview(visible: boolean) {
     if (previewEl) previewEl.style.display = visible ? 'block' : 'none'
@@ -46,6 +48,25 @@ export const perception = {
 
   /** Start webcam + HandLandmarker. screenOf(i) places the debug cursor on slot i. Resolves false if unavailable. */
   async start(cursor?: HTMLElement, screenOf?: (i: number) => [number, number] | null) {
+    /** Classify the latest feature and keep 2 s of picks for the vote. */
+    const track = (now: number) => {
+      const i = nearest(centroids, feature, scale)
+      picks.push({ t: now, i })
+      picks = picks.filter(p => now - p.t < 2000)
+      if (cursor) {
+        const pt = i === null ? null : screenOf?.(i)
+        cursor.style.display = pt ? 'block' : 'none'
+        if (pt) cursor.style.transform = `translate(${pt[0]}px, ${pt[1]}px)`
+      }
+    }
+    if (SIM) {
+      let m: P | null = null
+      addEventListener('pointermove', e => (m = [e.clientX / innerWidth, e.clientY / innerHeight]))
+      document.documentElement.addEventListener('pointerleave', () => (m = null)) // mouse off the page = no hand
+      setInterval(() => ((feature = m), frameSeq++, track(performance.now())), 33) // ~30 fps like the webcam
+      this.delegate = 'SIM'
+      return (this.ok = true)
+    }
     try {
       const video = document.createElement('video')
       video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } })
@@ -92,14 +113,7 @@ export const perception = {
               dot.style.left = `${(1 - lm[8].x) * 100}%`
               dot.style.top = `${lm[8].y * 100}%`
             }
-            const i = nearest(centroids, feature, scale)
-            picks.push({ t: now, i })
-            picks = picks.filter(p => now - p.t < 2000)
-            if (cursor) {
-              const pt = i === null ? null : screenOf?.(i)
-              cursor.style.display = pt ? 'block' : 'none'
-              if (pt) cursor.style.transform = `translate(${pt[0]}px, ${pt[1]}px)`
-            }
+            track(now)
           }
         } catch (e) {
           if (++errCount <= 3) console.warn('perception frame error', e)

@@ -18,6 +18,9 @@ def main():
     for f in sorted(RAW.glob('*.json')):
         ev = json.loads(f.read_text())
         key = (ev[0]['pid'], f.name.endswith('_bench.json')) if ev else None
+        if ev and ev[0]['data'].get('simcam'):
+            print(f'SKIPPED {f.name}: simulated camera (?simcam=1), test run only')
+            continue
         if key and len(ev) > len(best.get(key, [])):
             best[key] = ev
     text, seqs = [], Counter()
