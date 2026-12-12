@@ -37,7 +37,7 @@ export class Trial {
   private repaired = false
   private noCount = 0
   private prompt = ''
-  private cfg: TrialCfg
+  readonly cfg: TrialCfg
   private fx: Fx
 
   constructor(cfg: TrialCfg, fx: Fx) {

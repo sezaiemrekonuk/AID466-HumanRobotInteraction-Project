@@ -77,7 +77,8 @@ function say(text: string, onStart?: () => void) {
 
 const perceptionData = () => {
   const g = perception.guess()
-  return { perceptionGuess: g.guess === null ? null : world.names()[g.guess] ?? null, perceptionConf: +g.conf.toFixed(2) }
+  const name = g.guess === null ? null : world.names()[g.guess] ?? null // practice has 2 objects: other slots mean nothing
+  return { perceptionGuess: name, perceptionConf: name === null ? 0 : +g.conf.toFixed(2) }
 }
 /** Perception is used when it is confident and agrees with the wizard's check; otherwise the wizard's target (WoZ fallback). */
 function queryEnd(d: Record<string, unknown>) {
@@ -101,6 +102,7 @@ const fx: Fx = {
 
 // ---- wizard keys + status for the wizard panel -------------------------------
 let current: Trial | null = null
+let camState = '-' // shown on the wizard panel: loading / on (GPU) / off
 let endBlock = false
 let screen = 'start'
 function key(k: string) {
@@ -126,7 +128,10 @@ setInterval(() => {
     state: current?.state ?? '-',
     target: current ? names[current.target] : null,
     wizardPressed: current?.wizardPressed ?? false,
+    errorTrial: current?.cfg.error ?? false,
+    robot: current ? names[current.robotTarget] : null,
     ...perceptionData(),
+    cam: camState,
     backupOk,
   })
 }, 200)
@@ -167,6 +172,8 @@ async function run() {
   hud.hidden = !overlay
   // Camera permission prompt + model download now, while the experimenter is still here and the consent screens show.
   const camReady = perception.start(overlay ? cursor : undefined, world.screenOf)
+  camState = 'loading'
+  camReady.then(ok => (camState = ok ? `on (${perception.delegate})` : 'off'))
 
   if (!BENCH) {
     screen = 'consent'
