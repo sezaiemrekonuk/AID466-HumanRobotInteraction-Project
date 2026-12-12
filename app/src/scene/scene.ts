@@ -218,6 +218,8 @@ export function createScene(canvas: HTMLCanvasElement) {
     const w = canvas.clientWidth, h = canvas.clientHeight
     renderer.setSize(w, h, false)
     camera.aspect = w / h
+    // Narrow windows (portrait, split screen) widen the view so the outer objects stay visible; landscape screens keep 45°.
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(22.5)) * Math.max(1, 1.3 / camera.aspect)))
     camera.updateProjectionMatrix()
   }
   addEventListener('resize', resize)
