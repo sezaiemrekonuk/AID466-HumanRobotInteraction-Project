@@ -37,26 +37,34 @@ function download(tag: string) {
 let voice: SpeechSynthesisVoice | undefined
 const pickVoice = () => {
   const vs = speechSynthesis.getVoices()
-  voice = vs.find(v => v.name === 'Samantha') ?? vs.find(v => v.name === 'Google US English') ?? vs.find(v => v.lang === 'en-US')
+  voice = vs.find(v => v.name === 'Samantha') ?? vs.find(v => v.lang === 'en-US' && v.localService) ?? vs.find(v => v.name === 'Google US English') ?? vs.find(v => v.lang === 'en-US')
 }
 speechSynthesis.onvoiceschanged = pickVoice
 pickVoice()
+const live = new Set<SpeechSynthesisUtterance>() // hold a reference: Chrome drops the events of garbage-collected utterances
 function say(text: string, onStart?: () => void) {
   return new Promise<void>(resolve => {
     const u = new SpeechSynthesisUtterance(text)
     if (voice) u.voice = voice
     u.lang = 'en-US'
     u.rate = 1
+    live.add(u)
+    const end = (data: Record<string, unknown> = {}) => {
+      if (!live.delete(u)) return
+      clearTimeout(watchdog)
+      world.robot.speaking = false
+      log('TTS_END', data)
+      resolve()
+    }
+    // If Chrome never fires onend the trial would hang; speech runs ~2.5 words/s, so this is generous.
+    const watchdog = setTimeout(() => end({ watchdog: true }), 4000 + text.split(/\s+/).length * 600)
     u.onstart = () => {
       world.robot.speaking = true
       log('TTS_START', { text })
       onStart?.()
     }
-    u.onend = u.onerror = () => {
-      world.robot.speaking = false
-      log('TTS_END')
-      resolve()
-    }
+    u.onend = () => end()
+    u.onerror = e => end({ error: e.error })
     speechSynthesis.speak(u)
   })
 }
