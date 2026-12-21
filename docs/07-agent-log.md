@@ -41,7 +41,7 @@ Presentation-ready: one row per fix. "Evidence" is what triggered it; numbers co
 | C18 | Report intro claimed "gaze and pointing make interactions feel more human-like"; the checked papers don't support it (Huang 2024 found *abstract* pointing more humanlike; Admoni 2016 no Godspeed effect) | Intro rewritten to what the evidence shows | `qa-prep` finding, main session | `8bb93a2` |
 | C19 | Docs printed MDE d_z 1.69 at N = 5; nobody could reproduce it | `power.py` prints the sensitivity table (1.68 / 1.16 / 0.89 / 0.75) | main session | `8bb93a2` |
 | C20 | Quality problems in P01 were found by hand, days later | `prep.py` prints per-session warnings (target ≠ cue, unscripted "no", slow first reply, pointing stuck on one slot); on P01 it flags all four | `procedure-survey` | `bdc0f29` |
-| C21 | 21 Dec: camera did not start when the participant view was opened through the LAN address (`http://10.x.x.x:5173`); browsers allow `getUserMedia` only on https or localhost | `npm run dev:https` serves the dev server over HTTPS (self-signed, `@vitejs/plugin-basic-ssl`); plain `npm run dev` unchanged; README says to accept the certificate on every device | main session | (uncommitted) |
+| C21 | 21 Dec: camera did not start when the participant view was opened through the LAN address (`http://10.x.x.x:5173`); browsers allow `getUserMedia` only on https or localhost | `npm run dev:https` serves the dev server over HTTPS (self-signed, `@vitejs/plugin-basic-ssl`); plain `npm run dev` unchanged; README says to accept the certificate on every device | main session | `01c9b7a` |
 
 **Demo for the talk:** run `python analysis/prep.py` on the pilot log: it prints the four P01 warnings in one second. That is the "corrections" story in one screen.
 
