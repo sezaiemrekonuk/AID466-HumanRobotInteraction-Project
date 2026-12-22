@@ -69,3 +69,13 @@ P82,2,2,verbal,battery,battery,False,0,0.4885999999999767,,0.0,3.772799999999988
 P82,2,3,verbal,compass,compass,False,0,0.9967000000000117,,0.0,4.408099999999977,,False,
 P82,2,4,verbal,magnet,magnet,True,1,8.612700000000011,,0.0,11.882799999999989,True,False,2.9161000000000348
 P82,2,5,verbal,lens,lens,False,0,1.5542999999999885,,0.0,4.8405,,False,
+P83,1,1,verbal,battery,battery,False,0,0.8026999999999971,,0.0,4.222699999999997,,False,
+P83,1,2,verbal,lens,lens,False,0,3.035300000000003,,0.0,6.421400000000009,,False,
+P83,1,3,verbal,compass,compass,False,0,2.683,,0.0,6.200600000000006,,False,
+P83,1,4,verbal,magnet,magnet,True,1,11.267800000000017,,0.0,14.641399999999994,True,False,3.6227000000000116
+P83,1,5,verbal,bulb,bulb,False,0,3.6676999999999826,,0.0,6.987100000000006,,False,
+P83,2,1,deictic,valve,valve,False,0,,,0.0,3.817,,False,
+P83,2,2,deictic,spring,spring,False,0,,,0.0,3.8382999999999883,,False,
+P83,2,3,deictic,gear,gear,False,0,,,0.0,3.8296000000000348,,False,
+P83,2,4,deictic,pulley,pulley,True,1,,,0.0,3.840200000000012,True,False,5.613
+P83,2,5,deictic,lever,lever,False,0,,,0.0,3.8375,,False,
