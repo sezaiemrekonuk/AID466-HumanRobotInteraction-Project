@@ -41,6 +41,7 @@ Presentation-ready: one row per fix. "Evidence" is what triggered it; numbers co
 | C18 | Report intro claimed "gaze and pointing make interactions feel more human-like"; the checked papers don't support it (Huang 2024 found *abstract* pointing more humanlike; Admoni 2016 no Godspeed effect) | Intro rewritten to what the evidence shows | `qa-prep` finding, main session | `8bb93a2` |
 | C19 | Docs printed MDE d_z 1.69 at N = 5; nobody could reproduce it | `power.py` prints the sensitivity table (1.68 / 1.16 / 0.89 / 0.75) | main session | `8bb93a2` |
 | C20 | Quality problems in P01 were found by hand, days later | `prep.py` prints per-session warnings (target ≠ cue, unscripted "no", slow first reply, pointing stuck on one slot); on P01 it flags all four | `procedure-survey` | `bdc0f29` |
+| C21 | The pilot log was only on one laptop, so nobody could re-check the P01 numbers | Anonymized P01 log published in `data/anonymized/` (consent allows it; private fields checked). Re-check: pointing named the right-most slot on 10/10 trials; the 2 hits are the 2 trials where that was the target | main session, 22 Dec | this commit |
 
 **Demo for the talk:** run `python analysis/prep.py` on the pilot log: it prints the four P01 warnings in one second. That is the "corrections" story in one screen.
 

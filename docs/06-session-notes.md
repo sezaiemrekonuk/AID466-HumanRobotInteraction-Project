@@ -37,3 +37,9 @@ RTLX 13.3 / 5.8, mean normal-trial latency 7.96 s / 4.25 s, preference Look & po
 **Decision (16 Dec): P01 = pilot, not analysed.** Procedural reasons, decided before any further data: protocol not yet frozen;
 pointing pipeline, wizard procedure, explanation pose and manipulation check all changed after it (Deviations log, `04-study-protocol.md`).
 Corrections and commits: `docs/07-agent-log.md` §Corrections after the pilot.
+
+**Published 22 Dec:** `data/anonymized/P01_session.json` (no wall-clock times, free text, gender or browser string; the consent sheet
+signed on 13 Dec allows public sharing). Re-running `prep.py` on the raw log reproduces the file byte for byte. `run_all.py` excludes P01
+(`PILOT`), so the analysed human N is **0** until P02.
+Re-check of the pointing failure: the estimate named the right-most slot on **10/10** trials. The two "correct" trials are exactly the two whose
+target was the right-most object (vote share 0.39 and 0.22), so the 2/10 is a constant answer hitting by position, not a weak signal.
