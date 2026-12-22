@@ -36,4 +36,4 @@ Host: YouTube (unlisted) or Google Drive (anyone with link); put the URL in the 
 7. Results: primary (paired plot + effect sizes + CIs)
 8. Results: fluidity + pointing accuracy (+ error trials if any)
 9. Discussion, limitations, design guideline, contributions
-Make it with the team (Google Slides, or Claude's Slides artifact) → export PDF/PPTX, check the size, upload with the report.
+Make it with the team (e.g. Google Slides) → export PDF/PPTX, check the size, upload with the report.

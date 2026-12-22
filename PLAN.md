@@ -1,11 +1,11 @@
 # AID466 plan — final phase (presentation Wed 23 Dec, report Wed 30 Dec)
 
 ## New schedule (16 Dec, after the instructor's final-project post; rules in docs/00 §Final phase)
-Owners: **D** = Deniz · **N** = Nihat · **S** = Sezai · **AGENT** = Claude Code · **ALL**.
-- [x] **AGENT** Wed 16: P01 (run 13 Dec) moved to `data/raw/`, checked and analysed → findings in `docs/06-session-notes.md`.
+Owners: **D** = Deniz · **N** = Nihat · **S** = Sezai · **ALL**.
+- [x] Wed 16: P01 (run 13 Dec) moved to `data/raw/`, checked and analysed → findings in `docs/06-session-notes.md`.
 - [ ] **ALL** Wed 16: attend the full Week 1 session (+1 pt); note every question the instructor asks (feeds `report/qa-prep.md`).
 - [ ] **S** Wed 16: decide P01 = pilot or study data (see docs/06); download the LaTeX report template + Beamer example from Piazza into `report/template/`.
-- [ ] **AGENT/S** Thu 17: merge the perception fix (per-trial feature logging + robust pointing window), re-check with `?simcam=1` and a real camera.
+- [ ] **S** Thu 17: merge the perception fix (per-trial feature logging + robust pointing window), re-check with `?simcam=1` and a real camera.
 - [ ] **D** Thu 17: pointing benchmark P81–P83 (`?bench=1`) on the session laptop, at the study distance → success rate for the instructor's question.
 - [ ] **ALL** Thu 17: `git tag prereg-v1 && git push --tags` before the next real participant; Deviations log updated.
 - [ ] **D** Book participants Fri 18 – Mon 21 (aim ≥ 12 = 3 per sequence; stop on Mon 21 whatever N is: a date-based stopping rule, decided before seeing results).
@@ -19,10 +19,10 @@ Owners: **D** = Deniz · **N** = Nihat · **S** = Sezai · **AGENT** = Claude Co
 ---
 # Earlier plan (kept for reference)
 
-## Sat 12 Dec — readiness pass (AGENT)
-- [x] **AGENT** Merged PR #1 (calibration/perception hardening); TTS watchdog; camera loads during consent; per-run backups.
-- [x] **AGENT** Wizard on a second device (phone/laptop, same Wi-Fi, via `npm run dev`); panel buttons, next-step hints, error-trial notice.
-- [x] **AGENT** End-to-end check with simulated camera (`?simcam=1`) in both browsers + real MediaPipe load with Chrome's fake camera; analysis run on app-made logs.
+## Sat 12 Dec — readiness pass
+- [x] Merged PR #1 (calibration/perception hardening); TTS watchdog; camera loads during consent; per-run backups.
+- [x] Wizard on a second device (phone/laptop, same Wi-Fi, via `npm run dev`); panel buttons, next-step hints, error-trial notice.
+- [x] End-to-end check with simulated camera (`?simcam=1`) in both browsers + real MediaPipe load with Chrome's fake camera; analysis run on app-made logs.
 - [ ] **ALL** Tonight: pilot with friends (test PIDs P93–P96, roles rotated) → `git tag prereg-v1 && git push --tags`
 - [ ] **ALL** Sun 13: benchmark P81–P83 → P01–P05 → `prep.py` → `run_all.py` → report/slides → HADİ before 23:59
 
@@ -39,7 +39,7 @@ Code is done (app + wizard + perception + questionnaires + analysis). Remaining 
 Original plan (kept for reference):
 
 Today: **Wed 2 Dec**. Due: **Sun 13 Dec 23:59** (report + slides + video link). Presentations from 14 Dec.
-Owners: **D** = Deniz · **N** = Nihat · **S** = Sezai · **AGENT** = Claude Code · **ALL**.
+Owners: **D** = Deniz · **N** = Nihat · **S** = Sezai · **ALL**.
 
 ## Scope tiers (cut from the bottom if behind)
 1. **Must:** browser sim with both conditions (WoZ-driven), logging, in-app questionnaires, ≥ 16 participants, analysis, report + video + slides.
@@ -77,17 +77,17 @@ Owners: **D** = Deniz · **N** = Nihat · **S** = Sezai · **AGENT** = Claude Co
 - [x] **S** Draft the report sections that don't need results (intro, system, method) in `report/`.
 
 ## Thu 10 Dec — analysis
-- [ ] **S + AGENT** `run_all.py` on real data → descriptives, H1a/H1b (Holm), H2, manipulation check, pointing accuracy, exploratory; figures; `report/results.md`.
+- [ ] **S** `run_all.py` on real data → descriptives, H1a/H1b (Holm), H2, manipulation check, pointing accuracy, exploratory; figures; `report/results.md`.
 - [ ] **ALL** Cross-check: someone who didn't write the script re-runs it and spot-checks 2 participants by hand.
 - [ ] **N** Edit the video (60–90 s, ≤ 50 MB) → upload (unlisted) → link.
 
 ## Fri 11 Dec — writing
-- [ ] **S + AGENT** Results + discussion + limitations; graphical abstract; contributions; links. Fit 3 pages.
+- [ ] **S** Results + discussion + limitations; graphical abstract; contributions; links. Fit 3 pages.
 - [ ] **D + N** Slides (9 slides, ≤ 10 MB, video as a link/GIF). Rehearse once (10:00 min).
 
 ## Sat 12 Dec — polish
 - [ ] **ALL** Read the report end to end; check every number against `results.md`; check the page count; references; PDF export.
-- [ ] **AGENT** Final consistency check: report vs protocol vs code (deviations listed); README lets someone replicate.
+- [ ] Final consistency check: report vs protocol vs code (deviations listed); README lets someone replicate.
 - [ ] **S** Make the repo public (or share the link), with anonymized data only.
 
 ## Sun 13 Dec — submit (buffer day)
