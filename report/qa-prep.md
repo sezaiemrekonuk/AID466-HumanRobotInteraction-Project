@@ -178,7 +178,6 @@ effects on perceived anthropomorphism are mixed [Huang, Admoni]".
 - **Code.** Frame pick `app/src/perception/fit.ts:6-12` (nearest, axis-scaled), vote `fit.ts:39-45`,
   `perception.ts:135-138`, attached to QUERY_END at `main.ts:78-92`. Accuracy `run_all.py:234-248` (chance test `:243-244`,
   wizard-vs-cue `:237-239`). Confusion matrix `:276-285`. Practice trials are excluded (`:48`).
-  The vote and the pointing check change on branch `claude/perception-p01-fix-061f7c` (46de177, not on main yet).
 - **P01 (worked example, N = 1, not a result).** **2/10 = 20 %**, and chance is 20 %; the one-sided binomial p = **.62**.
   The 2 hits had low confidence (.39, .22); the 8 misses all said the right-most slot (valve or compass) with confidence 1.0.
   Wizard = cue on **8/8** normal trials.
@@ -415,7 +414,7 @@ Evidence paths are relative to the repo root.
    P01 became the pilot (16 Dec, decided before any further data). The fixes: the pointing pipeline (shadow mode +
    diagnostics), the error object now taken from the cue, both conditions explain from a neutral pose, the
    manipulation-check wording, and H2 as an estimate. Re-run: `[TEAM: N run 18–21 Dec]`.
-   *Evidence:* `docs/04-study-protocol.md` Deviations, `docs/07-agent-log.md`.
+   *Evidence:* `docs/04-study-protocol.md` Deviations, `docs/07-corrections-log.md`.
 5. **"Why no ROS?"** See 3.5.
 6. **"Ethics, given the deception?"**
    Minimal-risk screen study, not reviewed by an ethics committee. Written consent; no audio or video stored (frames are
@@ -426,4 +425,4 @@ Evidence paths are relative to the repo root.
    `[TEAM: fill from results.md on real data]`. Read the direction and size with CIs, never "significant".
 8. **"Who did what?"**
    The contribution slide and the report must agree. report.tex still credits perception and calibration to Sezai, while
-   CLAUDE.md lists Deniz. Settle this before the talk, because each member is questioned on their own part.
+   the planned team split lists Deniz. Settle this before the talk, because each member is questioned on their own part.

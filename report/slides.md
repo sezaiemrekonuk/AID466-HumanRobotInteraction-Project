@@ -40,7 +40,7 @@ Video link + 1 GIF/screenshot pair (verbal / deictic). [video URL]
 - **Power:** d_z = 0.5 needs N = 34 (≈ 36 for Wilcoxon). Smallest detectable d_z at 80 %: 1.16 (N 8), 0.89 (N 12) → descriptive: effect sizes + CIs.
 
 ### 6b. Pilot → corrections → re-run (S · 0:50)  *(new, rubric P3/R3)*
-Table from `docs/07-agent-log.md` + `docs/06-session-notes.md`: what the pilot (P01, 13 Dec, not analysed) showed → what we changed → re-run.
+Table from `docs/07-corrections-log.md` + `docs/06-session-notes.md`: what the pilot (P01, 13 Dec, not analysed) showed → what we changed → re-run.
 - Pointing at chance in-study (2/10, WoZ fallback 10/10) → per-trial diagnostics + robust pointing window, re-benchmarked.
 - Wizard mis-key moved an error trial → error object from the cue, wizard warning.
 - Deictic robot kept pointing while explaining → both explain from the neutral pose.
