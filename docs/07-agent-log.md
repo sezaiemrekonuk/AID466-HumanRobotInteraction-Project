@@ -42,6 +42,8 @@ Presentation-ready: one row per fix. "Evidence" is what triggered it; numbers co
 | C19 | Docs printed MDE d_z 1.69 at N = 5; nobody could reproduce it | `power.py` prints the sensitivity table (1.68 / 1.16 / 0.89 / 0.75) | main session | `8bb93a2` |
 | C20 | Quality problems in P01 were found by hand, days later | `prep.py` prints per-session warnings (target ≠ cue, unscripted "no", slow first reply, pointing stuck on one slot); on P01 it flags all four | `procedure-survey` | `bdc0f29` |
 | C21 | The pilot log was only on one laptop, so nobody could re-check the P01 numbers | Anonymized P01 log published in `data/anonymized/` (consent allows it; private fields checked). Re-check: pointing named the right-most slot on 10/10 trials; the 2 hits are the 2 trials where that was the target | main session, 22 Dec | this commit |
+| C22 | 22 Dec: five new sessions (P51–P55) arrived after the v2 slides; D01 renamed to P11 | Re-ran `run_all.py` (N = 10, P01 excluded) and updated every result on the slides (`report/slides/Group05_Slides_v3.pptx`). Ratings now show no clear difference (human-likeness Δ −0.02, intelligence −0.12); 7 of 10 prefer the asking robot; asking costs 3.3 s | main session | not a git repo here |
+| C23 | Report still held red placeholders, said "N = 5" and claimed a `prereg-v1` freeze; no such tag was found on GitHub | `report/report.tex` filled from `results.md` (N = 10), figures regenerated, freeze claim replaced by the dated deviations list, H1 reported as not supported | main session | not a git repo here |
 
 **Demo for the talk:** run `python analysis/prep.py` on the pilot log: it prints the four P01 warnings in one second. That is the "corrections" story in one screen.
 
