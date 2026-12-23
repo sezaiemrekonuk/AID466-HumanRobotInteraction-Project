@@ -1,57 +1,57 @@
 # Results (data/anonymized)
 
 ## Sample
-- Sessions loaded: 9; excluded: 1 {'P01': 'pilot (docs/04 Deviations)'}; analysed N = **8**
-- Sequences: {'AB-S1': 3, 'BA-S1': 2, 'AB-S2': 2, 'BA-S2': 1}
-- age: {'21-23': 4, '24-26': 2, '18-20': 1, '36+': 1}
-- robotExp: {'1': 3, '2': 2, '3': 1, '4': 1, '5': 1}
-- Calibration training accuracy: median 98%; held-out (half/half split): median 76% (n = 8)
-- Manipulation check correct: 89% of blocks (all sessions, before exclusions)
+- Sessions loaded: 11; excluded: 1 {'P01': 'pilot (docs/04 Deviations)'}; analysed N = **10**
+- Sequences: {'AB-S1': 3, 'BA-S1': 3, 'AB-S2': 3, 'BA-S2': 1}
+- age: {'21-23': 4, '18-20': 3, '24-26': 2, '36+': 1}
+- robotExp: {'1': 4, '3': 2, '2': 2, '4': 1, '5': 1}
+- Calibration training accuracy: median 97%; held-out (half/half split): median 75% (n = 10)
+- Manipulation check correct: 91% of blocks (all sessions, before exclusions)
 
 ## Descriptives (per-participant means)
 
 | Measure | Verbal M (SD) | Deictic M (SD) | α (both conditions pooled; n.a. < 10 rows) |
 |---|---|---|---|
-| Anthropomorphism | 3.10 (0.43) | 2.40 (0.49) | 0.35 |
-| Animacy | 3.02 (0.46) | 2.27 (0.82) | 0.75 |
-| Likeability | 4.20 (0.59) | 3.10 (0.99) | 0.79 |
-| Perceived Intelligence | 4.05 (0.40) | 3.60 (0.44) | 0.21 |
-| Perceived Safety | 3.96 (0.52) | 3.25 (0.79) | 0.49 |
-| RTLX (0–100) | 16.56 (8.65) | 28.02 (4.98) | n.a. |
-| Latency (s) | 7.30 (2.12) | 4.13 (0.24) | |
+| Anthropomorphism | 2.80 (0.76) | 2.22 (0.62) | 0.67 |
+| Animacy | 2.90 (0.49) | 2.30 (0.75) | 0.73 |
+| Likeability | 4.10 (0.58) | 3.18 (0.92) | 0.73 |
+| Perceived Intelligence | 3.96 (0.44) | 3.48 (0.60) | 0.44 |
+| Perceived Safety | 3.67 (1.04) | 3.03 (1.00) | 0.75 |
+| RTLX (0–100) | 24.17 (18.32) | 32.42 (10.26) | n.a. |
+| Latency (s) | 7.11 (1.93) | 4.14 (0.21) | |
 
 ## Confirmatory tests (Deictic − Verbal)
-- **H1a Anthropomorphism:** n = 8 (effective 7), Δ = -0.70 [95% t CI -1.28, -0.12], W = 1.0, p = 0.031, r_rb = -0.93, d_z = -1.01, Holm p = 0.062
-- **H1b Perceived Intelligence:** n = 8 (effective 8), Δ = -0.45 [95% t CI -0.89, -0.01], W = 5.0, p = 0.070, r_rb = -0.72, d_z = -0.85, Holm p = 0.070
-- Sensitivity without undetected deictic errors (1 excluded): Anthropomorphism n = 7 (effective 6), Δ = -0.83 [95% t CI -1.42, -0.24], W = 0.0, p = 0.031, r_rb = -1.00, d_z = -1.30; Perceived Intelligence n = 7 (effective 7), Δ = -0.60 [95% t CI -0.92, -0.28], W = 0.0, p = 0.016, r_rb = -1.00, d_z = -1.73
+- **H1a Anthropomorphism:** n = 10 (effective 8), Δ = -0.58 [95% t CI -1.05, -0.11], W = 1.5, p = 0.023, r_rb = -0.92, d_z = -0.87, Holm p = 0.039
+- **H1b Perceived Intelligence:** n = 10 (effective 10), Δ = -0.48 [95% t CI -0.84, -0.12], W = 5.5, p = 0.020, r_rb = -0.80, d_z = -0.94, Holm p = 0.039
+- Sensitivity without undetected deictic errors (1 excluded): Anthropomorphism n = 9 (effective 7), Δ = -0.67 [95% t CI -1.16, -0.17], W = 0.0, p = 0.016, r_rb = -1.00, d_z = -1.04; Perceived Intelligence n = 9 (effective 9), Δ = -0.60 [95% t CI -0.88, -0.32], W = 0.0, p = 0.004, r_rb = -1.00, d_z = -1.66
 
 ## H2 — time cost of the verbal turn (estimation, Verbal − Deictic)
-- all normal trials: Δ = 3.17 s [95% t CI 1.55, 4.80], n = 8
-- without trial 1: Δ = 3.33 s [95% t CI 1.33, 5.32], n = 8
-- without unscripted repairs: Δ = 2.28 s [95% t CI 1.28, 3.27], n = 8
-- Verbal reply time (CONFIRM_END → REPLY_YES): median 2.29 s, IQR 0.95–3.73, n = 32 trials
-- Deictic latency is fixed by design: SD across trials 0.23 s
+- all normal trials: Δ = 2.97 s [95% t CI 1.69, 4.25], n = 10
+- without trial 1: Δ = 3.06 s [95% t CI 1.50, 4.62], n = 10
+- without unscripted repairs: Δ = 2.25 s [95% t CI 1.48, 3.02], n = 10
+- Verbal reply time (CONFIRM_END → REPLY_YES): median 1.61 s, IQR 0.99–3.35, n = 40 trials
+- Deictic latency is fixed by design: SD across trials 0.21 s
 
 ## Order / carry-over check
-- Anthropomorphism difference, AB vs BA: U = 10.0, p = 0.571 (n = 5/3)
-- Perceived Intelligence difference, AB vs BA: U = 9.0, p = 0.763 (n = 5/3)
+- Anthropomorphism difference, AB vs BA: U = 14.5, p = 0.669 (n = 6/4)
+- Perceived Intelligence difference, AB vs BA: U = 10.5, p = 0.829 (n = 6/4)
 
 ## Exploratory (uncorrected)
-- Animacy: n = 8 (effective 8), Δ = -0.75 [95% t CI -1.35, -0.15], W = 3.0, p = 0.031, r_rb = -0.83, d_z = -1.04
-- Likeability: n = 8 (effective 7), Δ = -1.10 [95% t CI -1.90, -0.30], W = 0.0, p = 0.016, r_rb = -1.00, d_z = -1.15
-- Perceived Safety: n = 8 (effective 8), Δ = -0.71 [95% t CI -1.29, -0.12], W = 3.0, p = 0.039, r_rb = -0.83, d_z = -1.01
-- RTLX: n = 8 (effective 7), Δ = 11.46 [95% t CI 2.96, 19.96], W = 1.0, p = 0.031, r_rb = 0.93, d_z = 1.13
-- Preference: {'Name': 6, 'Look & point': 2}
-  - Binomial test (Look & point vs Name, excl. no preference): 2/8, p = 0.289
+- Animacy: n = 10 (effective 10), Δ = -0.60 [95% t CI -1.11, -0.09], W = 7.5, p = 0.037, r_rb = -0.73, d_z = -0.84
+- Likeability: n = 10 (effective 8), Δ = -0.92 [95% t CI -1.58, -0.26], W = 0.0, p = 0.008, r_rb = -1.00, d_z = -0.99
+- Perceived Safety: n = 10 (effective 9), Δ = -0.63 [95% t CI -1.10, -0.16], W = 3.0, p = 0.016, r_rb = -0.87, d_z = -0.96
+- RTLX: n = 10 (effective 9), Δ = 8.25 [95% t CI -0.31, 16.81], W = 6.0, p = 0.051, r_rb = 0.73, d_z = 0.69
+- Preference: {'Name': 7, 'Look & point': 3}
+  - Binomial test (Look & point vs Name, excl. no preference): 3/10, p = 0.344
 
 ## RQ3 error trials (descriptive)
 | Condition | Detected | Detection RT (s) median |
 |---|---|---|
-| deictic | 7/8 | 3.50 |
-| verbal | 7/8 | 3.38 |
+| deictic | 9/10 | 3.74 |
+| verbal | 9/10 | 3.38 |
 
 ## Pointing accuracy and WoZ fallback (in-study)
-- Wizard target = cued object on 88% of 64 normal trials (ground-truth check)
-- Accuracy: 37% of 27 trials with a prediction; no prediction on 66% of trials
-- vs chance (1/5): 10/27, binomial p = 0.030 (one-sided)
-- Perception used on 8% of 80; **WoZ fallback on 92%** (no hand 66%, low confidence 9%, confident but wrong 18%); accuracy when confident 30%
+- Wizard target = cued object on 90% of 80 normal trials (ground-truth check)
+- Accuracy: 33% of 33 trials with a prediction; no prediction on 67% of trials
+- vs chance (1/5): 11/33, binomial p = 0.051 (one-sided)
+- Perception used on 7% of 100; **WoZ fallback on 93%** (no hand 67%, low confidence 9%, confident but wrong 17%); accuracy when confident 29%

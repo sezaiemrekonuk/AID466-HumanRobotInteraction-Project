@@ -90,7 +90,7 @@ def alpha(items):
 def paired(x, y):
     """x − y: Wilcoxon (zeros dropped → effective n), rank-biserial r, mean diff + 95% t CI, d_z.
     t CI instead of a percentile bootstrap: the bootstrap under-covers at n <= 12 (docs/04, 16 Dec)."""
-    d = (x - y).dropna()
+    d = (x - y).dropna().round(9)  # float noise (4.2 - 3.6 != 3.8 - 3.2) would break ties in the ranks
     n = len(d)
     sd = d.std(ddof=1) if n > 1 else np.nan
     out = {'n': n, 'mean_diff': d.mean(), 'd_z': d.mean() / sd if n > 1 and sd > 0 else np.nan}

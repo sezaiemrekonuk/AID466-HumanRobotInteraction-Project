@@ -3,6 +3,8 @@ dist/
 .venv/
 __pycache__/
 data/raw/
+data/deniz_p01/
+data/P*.json
 *.mov
 .DS_Store
 data/fake/*.json
