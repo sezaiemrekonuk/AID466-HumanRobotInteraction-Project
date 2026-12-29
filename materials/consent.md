@@ -10,7 +10,7 @@
 
 **Your rights.** Participation is voluntary. You may stop at any time without giving a reason. You may ask for your data to be deleted until **27 December 2026**. Some details of the study are explained only at the end, so that they don't influence your behaviour; you will get a full explanation then.
 
-Contact: sezaikonuk@hacettepe.edu.tr
+Contact: [removed from the public copy]
 
 I am at least 18 years old, I have read this sheet, and I agree to take part.
 
